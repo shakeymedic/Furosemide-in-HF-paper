@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WMEBEM: IV Furosemide in ADHF</title>
+    <title>IV Furosemide in ADHF | EM Evidence</title>
     <!-- Tailwind CSS CDN -->
     <!-- Google Font: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -69,6 +69,25 @@
         }
     </style>
     <link rel="stylesheet" href="tailwind.bundle.css">
+
+    <!-- Click-to-play: outside players (YouTube, Spotify, SoundCloud) load only when asked for, so they set no cookies before then. -->
+    <style>
+        .ctp-button { display:flex; align-items:center; justify-content:center; gap:.6rem; width:100%; min-height:88px; padding:1rem; border:2px dashed #93c5fd; border-radius:12px; background:#eff6ff; color:#1e3a8a; font-weight:700; font-size:1rem; cursor:pointer; text-align:center; }
+        .ctp-button:hover, .ctp-button:focus-visible { background:#dbeafe; border-style:solid; }
+        .ctp-button small { display:block; font-weight:500; color:#475569; font-size:.8rem; }
+        .ctp-video { position:absolute; inset:0; height:100%; border-radius:0; }
+    </style>
+    <script>
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest('.ctp-button');
+            if (!btn) return;
+            var frame = btn.nextElementSibling;
+            if (!frame || !frame.dataset.src) return;
+            frame.src = frame.dataset.src;
+            frame.hidden = false;
+            btn.remove();
+        });
+    </script>
 </head>
 <body class="antialiased text-gray-800">
 
@@ -76,7 +95,7 @@
 
         <!-- Header Section -->
         <header class="text-center mb-12">
-            <!-- WMEBEM Logo -->
+            <!-- EM Evidence logo -->
             <img src="https://raw.githubusercontent.com/shakeymedic/wmem/main/emevidence_logo.png" alt="EM Evidence logo" class="mx-auto h-20 w-auto mb-4">
             <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight">
                 IV Furosemide in Heart Failure: How Big is the BP Drop?
@@ -367,14 +386,16 @@
             <div class="card p-6 lg:col-span-3">
                 <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center"><i class="ph-bold ph-youtube-logo mr-3 text-red-600"></i>Video Summary</h2>
                 <div class="responsive-iframe-container rounded-lg shadow-inner overflow-hidden">
-                    <iframe src="https://www.youtube.com/embed/XuIXJbJT4QA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    <button type="button" class="ctp-button ctp-video"><span>&#9654; Play the video summary<small>Loads the player from YouTube</small></span></button>
+                    <iframe data-src="https://www.youtube-nocookie.com/embed/XuIXJbJT4QA?autoplay=1" hidden title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                 </div>
             </div>
             
             <!-- NEW: Podcast Player Card -->
             <div class="card p-6 lg:col-span-3">
                 <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center"><i class="ph-bold ph-spotify-logo mr-3 text-green-600"></i>Podcast</h2>
-                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/49uKKg4CRsa7gfCKgx9TwY?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                <button type="button" class="ctp-button"><span>&#9654; Play the podcast<small>Loads the player from Spotify</small></span></button>
+                    <iframe style="border-radius:12px" data-src="https://open.spotify.com/embed/episode/49uKKg4CRsa7gfCKgx9TwY?utm_source=generator" hidden width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
             
             <!-- Critical Appraisal Points Section -->
@@ -424,7 +445,7 @@
         <!-- Footer Section -->
         <footer class="text-center mt-12 pt-8 border-t border-gray-300">
             <p class="text-sm text-gray-500">
-                Designed by Dr Jake Turner for WMEBEM.
+                Designed by Dr Jake Turner for EM Evidence.
             </D>
             <p class="text-sm text-gray-500 mt-4">
                 <strong>Disclaimer:</strong> This infographic is an educational summary intended for revision purposes only. It is not a substitute for reading the original research paper or for clinical guidelines. Always refer to the full publication for a complete understanding.
@@ -434,7 +455,7 @@
             </p>
             <p class="text-xs text-gray-400 mt-4">
                 <!-- Creative Commons License -->
-                © 2025 WMEBEM. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" class="underline hover:text-blue-600" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>. You are free to share and adapt this material for non-commercial purposes, provided you give appropriate credit.
+                © 2025 EM Evidence. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/" class="underline hover:text-blue-600" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>. You are free to share and adapt this material for non-commercial purposes, provided you give appropriate credit.
             </p>
         </footer>
 
